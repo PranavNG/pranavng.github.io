@@ -1226,13 +1226,23 @@ textarea {
 
 }
 
+
+/*=============== CERTIFICATIONS ===============*/
 .certifications {
-  min-height: auto;
-  padding-block: 5rem;
+  min-height: calc(100svh - var(--header-height));
+  display: flex;
+  align-items: center;
+  padding-block: 4rem;
+}
+
+.certifications>.container {
+  width: 100%;
 }
 
 .certifications_container {
-  max-width: 800px;
+  display: grid;
+  grid-template-columns: minmax(0, 750px);
+  justify-content: center;
   margin-inline: auto;
 }
 
@@ -1240,6 +1250,7 @@ textarea {
   display: flex;
   align-items: flex-start;
   gap: 1.5rem;
+  width: 100%;
   padding: 2rem;
   border: 1px solid var(--border-color);
   border-radius: .75rem;
@@ -1254,16 +1265,28 @@ textarea {
 
 .certifications_icon {
   flex-shrink: 0;
-  font-size: 2rem;
   color: var(--first-color);
+  font-size: 2rem;
+}
+
+.certifications_content {
+  flex: 1;
+  min-width: 0;
 }
 
 .certifications_title {
-  margin-bottom: .4rem;
-  font-size: var(--h3-font-size);
+  margin-bottom: .5rem;
+  color: var(--title-color);
+  font-size: var(--h2-font-size);
+  font-weight: var(--font-semi-bold);
 }
 
-.certifications_issuer,
+.certifications_issuer {
+  margin-bottom: .5rem;
+  color: var(--first-color);
+  font-weight: var(--font-medium);
+}
+
 .certifications_detail {
   margin-bottom: .5rem;
   color: var(--text-color);
@@ -1276,7 +1299,8 @@ textarea {
   gap: .4rem;
   margin-top: 1rem;
   color: var(--first-color);
-  font-weight: var(--font-medium);
+  font-weight: var(--font-semi-bold);
+  transition: color .2s ease;
 }
 
 .certifications_link:hover {
@@ -1285,6 +1309,7 @@ textarea {
 
 @media screen and (max-width: 575px) {
   .certifications {
+    min-height: auto;
     padding-block: 3.5rem;
   }
 

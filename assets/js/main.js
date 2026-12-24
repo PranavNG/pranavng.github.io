@@ -93,10 +93,6 @@ const updateActiveLink = () => {
       currentSection = "contact";
    }
 
-   if (currentSection === "certifications") {
-      currentSection = "skills";
-   }
-
    navLinks.forEach(link => {
       const linkTarget = link.getAttribute("href");
 
