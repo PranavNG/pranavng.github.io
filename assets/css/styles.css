@@ -1,8 +1,5 @@
-/*=============== GOOGLE FONTS ===============*/
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
 
-
-/*=============== VARIABLES ===============*/
 :root {
   --header-height: 4.5rem;
 
@@ -37,8 +34,6 @@
   --z-menu: 200;
 }
 
-
-/*=============== RESPONSIVE TYPOGRAPHY ===============*/
 @media screen and (min-width: 1152px) {
   :root {
     --biggest-font-size: 4rem;
@@ -53,8 +48,6 @@
   }
 }
 
-
-/*=============== BASE ===============*/
 * {
   box-sizing: border-box;
   margin: 0;
@@ -119,8 +112,6 @@ textarea {
   font: inherit;
 }
 
-
-/*=============== REUSABLE ===============*/
 .container {
   width: 100%;
 
@@ -172,8 +163,6 @@ textarea {
   width: 100%;
 }
 
-
-/*=============== FULL SCREEN SECTIONS ===============*/
 .about,
 .experience,
 .projects,
@@ -196,8 +185,6 @@ textarea {
   width: 100%;
 }
 
-
-/*=============== HEADER ===============*/
 .header {
   position: fixed;
 
@@ -221,8 +208,6 @@ textarea {
   box-shadow: 0 2px 16px hsla(0, 0%, 0%, .18);
 }
 
-
-/*=============== NAV ===============*/
 .nav {
   min-height: var(--header-height);
 
@@ -266,8 +251,6 @@ textarea {
   cursor: pointer;
 }
 
-
-/*=============== MOBILE NAV ===============*/
 @media screen and (max-width: 767px) {
 
   .nav_menu {
@@ -336,8 +319,6 @@ textarea {
 
 }
 
-
-/*=============== DESKTOP NAV ===============*/
 @media screen and (min-width: 768px) {
 
   .nav_menu {
@@ -372,8 +353,6 @@ textarea {
 
 }
 
-
-/*=============== HOME ===============*/
 .home {
   min-height: 100svh;
 
@@ -503,8 +482,6 @@ textarea {
   transform: translateY(-2px);
 }
 
-
-/*=============== BUTTONS ===============*/
 .button {
   display: inline-flex;
 
@@ -546,8 +523,6 @@ textarea {
   color: var(--container-color);
 }
 
-
-/*=============== ABOUT ===============*/
 .about_container {
   display: block;
 }
@@ -577,8 +552,6 @@ textarea {
   margin-top: .75rem;
 }
 
-
-/*=============== EXPERIENCE ===============*/
 .experience_container {
   width: 100%;
 }
@@ -649,8 +622,6 @@ textarea {
   line-height: 1.8;
 }
 
-
-/*=============== PROJECTS ===============*/
 .projects_shell {
   overflow: hidden;
 
@@ -661,8 +632,6 @@ textarea {
   background-color: var(--container-color);
 }
 
-
-/*=============== PROJECT SELECTOR ===============*/
 .projects_selector {
   display: flex;
 
@@ -723,8 +692,6 @@ textarea {
   font-weight: var(--font-medium);
 }
 
-
-/*=============== PROJECT DETAIL ===============*/
 .projects_detail {
   padding: clamp(1.5rem, 3vw, 2.75rem);
 }
@@ -866,8 +833,6 @@ textarea {
   color: var(--first-color);
 }
 
-
-/*=============== PROJECT IMAGE ===============*/
 .projects_visual {
   width: 100%;
 
@@ -904,8 +869,6 @@ textarea {
   transform: scale(1.015);
 }
 
-
-/*=============== MORE PROJECTS ===============*/
 .projects_more {
   margin-top: 2rem;
 
@@ -936,8 +899,6 @@ textarea {
   color: var(--title-color);
 }
 
-
-/*=============== SKILLS ===============*/
 .skills_container {
   grid-template-columns: 1fr;
 }
@@ -1002,8 +963,6 @@ textarea {
   font-size: var(--small-font-size);
 }
 
-
-/*=============== CONTACT ===============*/
 .contact_container {
   text-align: center;
 }
@@ -1036,8 +995,6 @@ textarea {
   gap: 1rem;
 }
 
-
-/*=============== FOOTER ===============*/
 .footer {
   padding-block: 3rem;
 
@@ -1090,8 +1047,6 @@ textarea {
   font-size: var(--small-font-size);
 }
 
-
-/*=============== SCROLLBAR ===============*/
 ::-webkit-scrollbar {
   width: .6rem;
 
@@ -1108,8 +1063,6 @@ textarea {
   background-color: hsl(228, 15%, 40%);
 }
 
-
-/*=============== SCROLL UP ===============*/
 .scrollup {
   position: fixed;
 
@@ -1143,8 +1096,6 @@ textarea {
   bottom: 2rem;
 }
 
-
-/*=============== PROJECT RESPONSIVE ===============*/
 @media screen and (max-width: 900px) {
 
   .projects_detail-grid {
@@ -1163,8 +1114,6 @@ textarea {
 
 }
 
-
-/*=============== MOBILE ===============*/
 @media screen and (max-width: 575px) {
 
   .container {
@@ -1249,8 +1198,6 @@ textarea {
 
 }
 
-
-/*=============== TABLET ===============*/
 @media screen and (min-width: 576px) {
 
   .skills_container {
@@ -1260,7 +1207,6 @@ textarea {
 }
 
 
-/*=============== MEDIUM / DESKTOP ===============*/
 @media screen and (min-width: 768px) {
 
   .footer_container {
@@ -1272,11 +1218,78 @@ textarea {
 }
 
 
-/*=============== LARGE DESKTOP ===============*/
 @media screen and (min-width: 1200px) {
 
   .skills_container {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+}
+
+.certifications {
+  min-height: auto;
+  padding-block: 5rem;
+}
+
+.certifications_container {
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.certifications_card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: .75rem;
+  background-color: var(--container-color);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.certifications_card:hover {
+  border-color: var(--first-color);
+  transform: translateY(-3px);
+}
+
+.certifications_icon {
+  flex-shrink: 0;
+  font-size: 2rem;
+  color: var(--first-color);
+}
+
+.certifications_title {
+  margin-bottom: .4rem;
+  font-size: var(--h3-font-size);
+}
+
+.certifications_issuer,
+.certifications_detail {
+  margin-bottom: .5rem;
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+}
+
+.certifications_link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: 1rem;
+  color: var(--first-color);
+  font-weight: var(--font-medium);
+}
+
+.certifications_link:hover {
+  color: var(--title-color);
+}
+
+@media screen and (max-width: 575px) {
+  .certifications {
+    padding-block: 3.5rem;
+  }
+
+  .certifications_card {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
 }

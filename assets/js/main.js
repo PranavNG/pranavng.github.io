@@ -1,48 +1,36 @@
+
 const navMenu = document.getElementById("nav-menu");
 const navToggle = document.getElementById("nav-toggle");
 const navClose = document.getElementById("nav-close");
 
 const navLinks = document.querySelectorAll(".nav_link");
-
 const header = document.getElementById("header");
-
 const scrollUpButton = document.getElementById("scroll-up");
-
 const footerYear = document.getElementById("footer-year");
-
 const sections = document.querySelectorAll("section[id]");
 
 
-
 const openMenu = () => {
-   if (!navMenu) {
-      return;
-   }
+   if (!navMenu) return;
 
    navMenu.classList.add("show-menu");
    document.body.classList.add("menu-open");
 };
 
-
 const closeMenu = () => {
-   if (!navMenu) {
-      return;
-   }
+   if (!navMenu) return;
 
    navMenu.classList.remove("show-menu");
    document.body.classList.remove("menu-open");
 };
 
-
 if (navToggle) {
    navToggle.addEventListener("click", openMenu);
 }
 
-
 if (navClose) {
    navClose.addEventListener("click", closeMenu);
 }
-
 
 navLinks.forEach(link => {
    link.addEventListener("click", () => {
@@ -63,84 +51,59 @@ window.addEventListener("resize", () => {
 });
 
 const updateHeader = () => {
-   if (!header) {
-      return;
-   }
+   if (!header) return;
 
-   if (window.scrollY >= 40) {
-      header.classList.add("blur-header");
-   } else {
-      header.classList.remove("blur-header");
-   }
+   header.classList.toggle(
+      "blur-header",
+      window.scrollY >= 40
+   );
 };
 
 const updateScrollUp = () => {
-   if (!scrollUpButton) {
-      return;
-   }
+   if (!scrollUpButton) return;
 
-   if (window.scrollY >= 350) {
-      scrollUpButton.classList.add("show-scroll");
-   } else {
-      scrollUpButton.classList.remove("show-scroll");
-   }
+   scrollUpButton.classList.toggle(
+      "show-scroll",
+      window.scrollY >= 350
+   );
 };
 
 const updateActiveLink = () => {
-   if (!sections.length) {
-      return;
-   }
+   if (!sections.length) return;
 
    const marker =
-      window.scrollY +
-      window.innerHeight * 0.35;
+      window.scrollY + window.innerHeight * 0.35;
 
    let currentSection = "home";
 
-
    sections.forEach(section => {
       const sectionTop = section.offsetTop;
+      const sectionBottom = sectionTop + section.offsetHeight;
 
-      const sectionBottom =
-         sectionTop +
-         section.offsetHeight;
-
-      if (
-         marker >= sectionTop &&
-         marker < sectionBottom
-      ) {
-         currentSection =
-            section.getAttribute("id");
+      if (marker >= sectionTop && marker < sectionBottom) {
+         currentSection = section.id;
       }
    });
 
-
    const atBottom =
-      Math.ceil(
-         window.innerHeight +
-         window.scrollY
-      )
-      >=
+      Math.ceil(window.innerHeight + window.scrollY) >=
       document.documentElement.scrollHeight - 3;
-
 
    if (atBottom) {
       currentSection = "contact";
    }
 
+   if (currentSection === "certifications") {
+      currentSection = "skills";
+   }
 
    navLinks.forEach(link => {
-      const linkTarget =
-         link.getAttribute("href");
+      const linkTarget = link.getAttribute("href");
 
-      if (
-         linkTarget ===
-         `#${currentSection}`
-      ) {
-         link.classList.add("active-link");
-      } else {
-         link.classList.remove("active-link");
-      }
+      link.classList.toggle(
+         "active-link",
+         linkTarget === `#${currentSection}`
+      );
    });
 };
 
@@ -150,39 +113,23 @@ const handleScroll = () => {
    updateActiveLink();
 };
 
+window.addEventListener("scroll", handleScroll, {
+   passive: true
+});
 
-window.addEventListener(
-   "scroll",
-   handleScroll,
-   {
-      passive: true
-   }
-);
-
-window.addEventListener(
-   "load",
-   handleScroll
-);
-
+window.addEventListener("load", handleScroll);
 
 if (footerYear) {
-   footerYear.textContent =
-      new Date().getFullYear();
+   footerYear.textContent = new Date().getFullYear();
 }
 
 const projects = [
-
    {
       number: "01",
-
       shortTitle: "EqualPlay AI",
-
       title: "EqualPlay AI",
-
-      category: "Applied AI ",
-
+      category: "Applied AI · Backend Engineering",
       status: "",
-
       image: "assets/img/projects/equalplay-ai.png",
 
       descriptions: [
@@ -198,25 +145,17 @@ const projects = [
          "REST API"
       ],
 
-      github:
-         "https://github.com/PranavNG/equalplay-ai",
-
-      live:
-         "https://pranavng.github.io/equalplay-ai/"
+      github: "https://github.com/PranavNG/equalplay-ai",
+      live: "https://pranavng.github.io/equalplay-ai/"
    },
+
    {
       number: "02",
-
       shortTitle: "F1 Data Platform",
-
       title: "F1 Data Platform",
-
       category: "Data Engineering",
-
       status: "",
-
-      image:
-         "assets/img/projects/f1-data-platform.png",
+      image: "assets/img/projects/f1-data-platform.png",
 
       descriptions: [
          "Built an end-to-end Formula 1 data platform using Python, FastF1, SQL and Tableau, covering ingestion, transformation, modelling and analysis of multi-season race data.",
@@ -231,22 +170,16 @@ const projects = [
          "Tableau"
       ],
 
-      github:
-         "https://github.com/PranavNG/f1-data-platform"
+      github: "https://github.com/PranavNG/f1-data-platform"
    },
+
    {
       number: "03",
-
       shortTitle: "Beer Portfolio Analytics",
-
       title: "Beer Portfolio Analytics",
-
       category: "UNSW Academic Project · Data Science",
-
       status: "",
-
-      image:
-         "assets/img/projects/beer-portfolio.png",
+      image: "assets/img/projects/beer-portfolio.png",
 
       descriptions: [
          "Built an interactive Power BI dashboard to analyse a national beer distribution dataset covering $4.31M in revenue, $1.81M in profit, 561K units sold, 150 SKUs and 3,352 customers.",
@@ -260,24 +193,16 @@ const projects = [
          "Business Analytics"
       ],
 
-      github:
-         "https://github.com/PranavNG/beer-portfolio-analytics"
+      github: "https://github.com/PranavNG/beer-portfolio-analytics"
    },
-
 
    {
       number: "04",
-
       shortTitle: "Loyalty Program Analytics",
-
       title: "Customer Loyalty & Retention Analytics",
-
       category: "UNSW Academic Project · Data Science",
-
       status: "",
-
-      image:
-         "assets/img/projects/loyalty-program.png",
+      image: "assets/img/projects/loyalty-program.png",
 
       descriptions: [
          "Analysed transaction and loyalty data from 3,200+ customers across a multi-merchant loyalty program to understand spending, engagement, customer value and retention.",
@@ -292,22 +217,16 @@ const projects = [
          "Statistical Analysis"
       ],
 
-      github:
-         "https://github.com/PranavNG/loyalty-program-customer-analysis"
+      github: "https://github.com/PranavNG/loyalty-program-customer-analysis"
    },
+
    {
       number: "05",
-
       shortTitle: "Species Distribution",
-
       title: "Species Distribution Modelling",
-
       category: "UNSW Academic Project · Data Science",
-
       status: "",
-
-      image:
-         "assets/img/projects/species-distribution.png",
+      image: "assets/img/projects/species-distribution.png",
 
       descriptions: [
          "Analysed presence–absence data for 8 reptile species across 641 NSW survey plots, exploring class imbalance and relationships between environmental and spatial predictors.",
@@ -322,12 +241,9 @@ const projects = [
          "Optuna"
       ],
 
-      github:
-         "https://github.com/PranavNG/species-distribution-model"
+      github: "https://github.com/PranavNG/species-distribution-model"
    }
-
 ];
-
 
 const projectsSelector =
    document.getElementById("projects-selector");
@@ -336,72 +252,71 @@ const projectsDetail =
    document.getElementById("projects-detail");
 
 const createProjectTabs = () => {
-   if (!projectsSelector) {
-      return;
-   }
+   if (!projectsSelector) return;
 
-   projectsSelector.innerHTML =
-      projects.map((project, index) => {
-         return `
-            <button
-               class="projects_tab ${index === 0 ? "active-project" : ""}"
-               type="button"
-               data-project="${index}"
-               role="tab"
-               aria-selected="${index === 0}"
-            >
-               <span class="projects_tab-number">
-                  ${project.number}
-               </span>
+   projectsSelector.innerHTML = projects
+      .map((project, index) => `
+         <button
+            class="projects_tab ${index === 0 ? "active-project" : ""}"
+            type="button"
+            data-project="${index}"
+            role="tab"
+            aria-selected="${index === 0}"
+         >
+            <span class="projects_tab-number">
+               ${project.number}
+            </span>
 
-               <span class="projects_tab-title">
-                  ${project.shortTitle}
-               </span>
-            </button>
-         `;
-      }).join("");
+            <span class="projects_tab-title">
+               ${project.shortTitle}
+            </span>
+         </button>
+      `)
+      .join("");
 };
 
 const showProject = index => {
-   if (!projectsDetail) {
-      return;
-   }
+   if (!projectsDetail) return;
 
    const project = projects[index];
 
-   if (!project) {
-      return;
-   }
+   if (!project) return;
 
+   const statusHTML = project.status
+      ? `
+         <span class="projects_status">
+            ${project.status}
+         </span>
+      `
+      : "";
 
-   const statusHTML =
-      project.status
-         ? `
-            <span class="projects_status">
-               ${project.status}
-            </span>
-         `
-         : "";
+   const descriptionsHTML = project.descriptions
+      .map(description => `
+         <p class="projects_description">
+            ${description}
+         </p>
+      `)
+      .join("");
 
+   const tagsHTML = project.tags
+      .map(tag => `<span>${tag}</span>`)
+      .join("");
 
-   const descriptionsHTML =
-      project.descriptions.map(description => {
-         return `
-            <p class="projects_description">
-               ${description}
-            </p>
-         `;
-      }).join("");
-
-
-   const tagsHTML =
-      project.tags.map(tag => {
-         return `<span>${tag}</span>`;
-      }).join("");
-
+   const liveLinkHTML = project.live
+      ? `
+         <a
+            href="${project.live}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="projects_link"
+         >
+            Live Demo
+            <i class="ri-arrow-right-up-line"></i>
+         </a>
+      `
+      : "";
 
    projectsDetail.innerHTML = `
-
       <div class="projects_detail-grid">
 
          <div class="projects_detail-content">
@@ -409,7 +324,6 @@ const showProject = index => {
             <p class="projects_category">
                ${project.category}
             </p>
-
 
             <div class="projects_heading">
 
@@ -425,14 +339,11 @@ const showProject = index => {
 
             </div>
 
-
             ${descriptionsHTML}
-
 
             <div class="projects_tags">
                ${tagsHTML}
             </div>
-
 
             <div class="projects_links">
 
@@ -443,28 +354,14 @@ const showProject = index => {
                   class="projects_link"
                >
                   GitHub
-
                   <i class="ri-arrow-right-up-line"></i>
                </a>
-               ${project.live
-         ? `
-                        <a
-                           href="${project.live}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="projects_link"
-                        >
-                           Live Demo
-                           <i class="ri-arrow-right-up-line"></i>
-                        </a>
-                     `
-         : ""
-      }
+
+               ${liveLinkHTML}
 
             </div>
 
          </div>
-
 
          <div class="projects_visual">
 
@@ -478,7 +375,6 @@ const showProject = index => {
          </div>
 
       </div>
-
    `;
 };
 
@@ -486,56 +382,32 @@ const setActiveProject = index => {
    const projectTabs =
       document.querySelectorAll(".projects_tab");
 
-
    projectTabs.forEach((tab, tabIndex) => {
-      const isActive =
-         tabIndex === index;
+      const isActive = tabIndex === index;
 
-
-      tab.classList.toggle(
-         "active-project",
-         isActive
-      );
-
-
-      tab.setAttribute(
-         "aria-selected",
-         isActive
-      );
+      tab.classList.toggle("active-project", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
    });
-
 
    showProject(index);
 };
 
 createProjectTabs();
-
 showProject(0);
 
 if (projectsSelector) {
-   projectsSelector.addEventListener(
-      "click",
-      event => {
-         const tab =
-            event.target.closest(".projects_tab");
+   projectsSelector.addEventListener("click", event => {
+      const tab = event.target.closest(".projects_tab");
 
+      if (!tab) return;
 
-         if (!tab) {
-            return;
-         }
+      const index = Number(tab.dataset.project);
 
-
-         const index =
-            Number(tab.dataset.project);
-
-
-         setActiveProject(index);
-      }
-   );
+      setActiveProject(index);
+   });
 }
 
 if (typeof ScrollReveal !== "undefined") {
-
    const sr = ScrollReveal({
       origin: "top",
       distance: "32px",
@@ -544,27 +416,20 @@ if (typeof ScrollReveal !== "undefined") {
       reset: false
    });
 
-
    sr.reveal(
-      ".home_content, .home_capabilities, .section_subtitle, .section_title"
+      ".home_content, .section_subtitle, .section_title"
    );
 
+   sr.reveal(".about_content", {
+      origin: "left"
+   });
 
    sr.reveal(
-      ".about_content",
-      {
-         origin: "left"
-      }
-   );
-
-
-   sr.reveal(
-      ".skills_card, .projects_shell",
+      ".skills_card, .projects_shell, .certifications_card",
       {
          interval: 100
       }
    );
-
 
    sr.reveal(
       ".experience_item, .contact_container",
@@ -572,5 +437,4 @@ if (typeof ScrollReveal !== "undefined") {
          origin: "bottom"
       }
    );
-
 }
